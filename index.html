@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ayo Dengarkan Musik 🎵</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f5e6d3;
+      color: #5a3e2b;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }.container {
+  text-align: center;
+  background: #fff8f0;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+h1 {
+  margin-bottom: 10px;
+}
+
+p {
+  margin-bottom: 20px;
+}
+
+button {
+  padding: 10px 20px;
+  margin: 10px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#yesBtn {
+  background: #8b5e3c;
+  color: white;
+}
+
+#noBtn {
+  background: #d2b48c;
+  color: #5a3e2b;
+  position: absolute;
+}
+
+#message {
+  margin-top: 20px;
+  font-weight: bold;
+  display: none;
+}
+
+.sticker {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+  </style>
+</head>
+<body>  <div class="container">
+    <div class="sticker">🎧🎶☕</div>
+    <h1>Mau dengerin musik dulu?</h1>
+    <p>Musik bisa bikin hari kamu lebih santai dan bahagia ✨</p><button id="yesBtn">Mau 🎵</button>
+<button id="noBtn">Tidak 🙈</button>
+
+<div id="message">Yay! Selamat menikmati musik favoritmu 🎶💖</div>
+
+  </div>  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const message = document.getElementById('message');
+
+    yesBtn.addEventListener('click', () => {
+      message.style.display = 'block';
+    });
+
+    noBtn.addEventListener('mouseover', () => {
+      const container = document.querySelector('.container');
+      const maxX = container.clientWidth - noBtn.offsetWidth;
+      const maxY = container.clientHeight - noBtn.offsetHeight;
+
+      const randomX = Math.random() * maxX;
+      const randomY = Math.random() * maxY;
+
+      noBtn.style.left = randomX + 'px';
+      noBtn.style.top = randomY + 'px';
+    });
+  </script></body>
+</html>
